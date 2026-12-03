@@ -22,25 +22,32 @@ public:
 class Solution {
 public:
     Node* cloneGraph(Node* node) {
-        if (node == nullptr)
-            return nullptr;
+        if(!node)
+            return node;
+        
+        queue<Node*>q;
+        unordered_map<Node* , Node*>mp;
 
-        unordered_map<Node*, Node*> mp;
-        queue<Node*> q;
+        Node *newNode = new Node(node->val);
+        mp[node] = newNode;
 
-        mp[node] = new Node(node->val);
         q.push(node);
-
-        while (!q.empty()) {
-            Node* curr = q.front();
+        while(!q.empty()){
+            auto currNode = q.front();
             q.pop();
 
-            for (Node* nbr : curr->neighbors) {
-                if (!mp.count(nbr)) {
-                    mp[nbr] = new Node(nbr->val);
-                    q.push(nbr);
+            for(auto neighborNode : currNode->neighbors){
+                // if(!mp.count(neighborNode)){
+                //     mp[neighborNode] = new Node(neighborNode->val);
+                //     q.push(neighborNode);
+                //     continue;
+                // }
+                // mp[currNode]->neighbors.push_back(new Node(neighborNode->val));
+                if (!mp.count(neighborNode)) {
+                    mp[neighborNode] = new Node(neighborNode->val);
+                    q.push(neighborNode);
                 }
-                mp[curr]->neighbors.push_back(mp[nbr]);
+                mp[currNode]->neighbors.push_back(mp[neighborNode]);
             }
         }
         return mp[node];
