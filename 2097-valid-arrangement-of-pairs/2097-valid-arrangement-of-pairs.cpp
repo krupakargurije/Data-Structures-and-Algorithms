@@ -1,20 +1,20 @@
 class Solution {
     private:
-    unordered_map<int , int> indegree , outdegree;
-    unordered_map<int , vector<int>>adj;
     vector<int>path;
 
-    void helper(int node){
+    void helper(int node , unordered_map<int , vector<int>> &adj){
         while(!adj[node].empty()){
             int curr = adj[node].back();
             adj[node].pop_back();
 
-            helper(curr);
+            helper(curr , adj);
         }
         path.push_back(node);
     }
 public:
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs){
+        unordered_map<int , vector<int>>adj;
+        unordered_map<int , int> indegree , outdegree;
 
         for(int i = 0;i<pairs.size();i++){
             int u = pairs[i][0];
@@ -33,7 +33,7 @@ public:
                 break;
             }
         }
-        helper(start);
+        helper(start , adj);
         reverse(path.begin() , path.end());
 
         vector<vector<int>>ans;
