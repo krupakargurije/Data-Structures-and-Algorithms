@@ -1,8 +1,8 @@
 using ll = long long;
 
-class Solution {
+class Solution{
 public:
-    long long subArrayRanges(vector<int>& nums) {
+    long long subArrayRanges(vector<int>& nums){
         int n = nums.size();
 
         vector<int> nextMx(n, n), nextMn(n, n);
@@ -22,7 +22,7 @@ public:
         while (!st.empty()) st.pop();
 
         // Previous Minimum Element
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++){
             while (!st.empty() && nums[st.top()] >= nums[i])
                 st.pop();
 
@@ -33,7 +33,7 @@ public:
         while (!st.empty()) st.pop();
 
         // Next Greatest Element
-        for (int i = n - 1; i >= 0; i--) {
+        for (int i = n - 1; i >= 0; i--){
             while (!st.empty() && nums[st.top()] < nums[i])
                 st.pop();
 
@@ -44,7 +44,7 @@ public:
         while (!st.empty()) st.pop();
 
         // Next Minimum Element
-        for (int i = n - 1; i >= 0; i--) {
+        for (int i = n - 1; i >= 0; i--){
             while (!st.empty() && nums[st.top()] > nums[i])
                 st.pop();
 
@@ -54,7 +54,7 @@ public:
 
         ll ans = 0;
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++){
             ll maxCnt = 1LL * (i - prevMx[i]) * (nextMx[i] - i);
             ll minCnt = 1LL * (i - prevMn[i]) * (nextMn[i] - i);
 
