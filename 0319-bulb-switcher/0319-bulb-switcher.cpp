@@ -1,6 +1,11 @@
 class Solution {
 public:
     int bulbSwitch(int n){
-        return (int) sqrt(n);
+        int ans = 0;
+
+        for(int i = 1;i * i <= n;i++){
+            ans++;
+        }
+        return ans;
     }
 };
